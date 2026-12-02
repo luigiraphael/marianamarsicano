@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariana Marsicano — Portfólio</title>
+<meta name="description" content="Portfólio de Mariana Marsicano, estudante de Jornalismo que atua em assessoria de imprensa e comunicação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEDE8;
+  --paper-2:#E1E3DC;
+  --ink:#181B21;
+  --muted:#525760;
+  --line:#C3C6BE;
+  --blue:#1F3A93;
+  --yellow:#F2C200;
+  --sans:"Archivo", system-ui, sans-serif;
+  --serif:"Source Serif 4", Georgia, serif;
+  --pad:clamp(20px, 5vw, 72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--pad);font-family:var(--sans);font-size:15px;color:#fff;transition:background .3s,color .3s}
+.bar.solid{background:rgba(236,237,232,.94);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.bar a{color:inherit;text-decoration:none}
+.bar .who{font-weight:700;font-stretch:80%;font-size:18px;letter-spacing:.01em}
+.bar nav{display:flex;gap:clamp(12px,2.5vw,28px);flex-wrap:wrap;justify-content:flex-end}
+.bar nav a{padding:10px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{border-bottom-color:var(--yellow)}
+
+/* ---------- hero / viewfinder ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#222;cursor:crosshair;touch-action:pan-y}
+.hero .layer{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero .blur{filter:blur(16px) saturate(.8) brightness(.78);transform:scale(1.08)}
+.hero .sharp{clip-path:inset(40% 40% 40% 40%);transition:clip-path .08s linear}
+.hero .shade{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(16,18,22,.86),rgba(16,18,22,0));pointer-events:none}
+.finder{position:absolute;left:0;top:0;width:var(--fw);height:var(--fh);pointer-events:none;transform:translate(-50%,-50%);transition:left .08s linear, top .08s linear}
+.finder i{position:absolute;width:26px;height:26px;border:3px solid var(--yellow)}
+.finder i:nth-child(1){left:-3px;top:-3px;border-right:0;border-bottom:0}
+.finder i:nth-child(2){right:-3px;top:-3px;border-left:0;border-bottom:0}
+.finder i:nth-child(3){left:-3px;bottom:-3px;border-right:0;border-top:0}
+.finder i:nth-child(4){right:-3px;bottom:-3px;border-left:0;border-top:0}
+.finder b{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid var(--yellow);border-radius:50%}
+.hero-text{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(28px,6vh,64px);color:#fff;pointer-events:none}
+.hero h1{margin:0;font-family:var(--sans);font-weight:800;font-stretch:62%;line-height:.82;font-size:clamp(84px,17vw,250px);letter-spacing:-.01em;text-transform:none}
+.hero h1 span{display:block}
+.hero-sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-top:22px}
+.hero-sub p{margin:0;max-width:34ch;font-size:clamp(17px,1.6vw,21px);line-height:1.45}
+.hero-ctrl{display:flex;align-items:center;gap:16px;pointer-events:auto;font-family:var(--sans);font-size:15px}
+.hint{opacity:.85}
+.swap{background:none;border:1.5px solid rgba(255,255,255,.7);color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.swap:hover{background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
+  .hero h1 span+span{animation-delay:.12s}
+  @keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+}
+
+/* ---------- section heads ---------- */
+section.block{padding:clamp(72px,11vw,140px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-bottom:clamp(32px,5vw,56px)}
+.head h2{margin:0;font-family:var(--sans);font-weight:800;font-stretch:62%;font-size:clamp(64px,10vw,140px);line-height:.85}
+.head p{margin:0;max-width:38ch;color:var(--muted);font-size:17px}
+
+/* ---------- sobre ---------- */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.portrait{position:relative;margin:0}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.portrait::before,.portrait::after{content:"";position:absolute;width:44px;height:44px;border:4px solid var(--yellow)}
+.portrait::before{left:-14px;top:-14px;border-right:0;border-bottom:0}
+.portrait::after{right:-14px;bottom:-14px;border-left:0;border-top:0}
+.about .lede{margin:0 0 .6em;font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:400}
+.about .lede em{font-style:italic}
+.about p{max-width:60ch}
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none;font-family:var(--sans);font-size:15px}
+.areas li{border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px}
+
+/* ---------- textos ---------- */
+.texts{background:var(--paper-2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filters button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;min-height:44px;font-family:var(--sans);font-size:15px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.filters button:hover:not([aria-pressed="true"]){background:var(--yellow)}
+.count{font-family:var(--sans);font-size:15px;color:var(--muted);margin:0 0 20px}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.item{border-bottom:1px solid var(--line)}
+.item[hidden]{display:none}
+.item > h3{margin:0}
+.toggle{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 200px 44px;gap:24px;align-items:center;padding:26px 0;cursor:pointer}
+.toggle:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+.t-title{font-family:var(--serif);font-weight:600;font-size:clamp(21px,2.2vw,28px);line-height:1.25;transition:color .2s}
+.toggle:hover .t-title{color:var(--blue)}
+.t-meta{font-family:var(--sans);font-size:14px;line-height:1.4;color:var(--muted)}
+.t-meta strong{display:block;color:var(--ink);font-weight:600}
+.plus{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;position:relative}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink);transition:transform .25s}
+.plus::after{transform:rotate(90deg)}
+.toggle[aria-expanded="true"] .plus{background:var(--yellow);border-color:var(--yellow)}
+.toggle[aria-expanded="true"] .plus::after{transform:rotate(0)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.panel > div{overflow:hidden}
+.item.open .panel{grid-template-rows:1fr}
+.panel-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);padding:0 0 36px}
+.panel-in .deck{margin:0 0 14px;font-style:italic;color:var(--muted)}
+.panel-in p{margin:0 0 14px;max-width:62ch}
+.panel-in blockquote{margin:0;padding:4px 0 4px 22px;border-left:4px solid var(--yellow);font-size:20px;line-height:1.5}
+.panel-in blockquote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--sans);font-size:14px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-family:var(--sans);font-size:15px}
+.btn:hover{background:var(--blue)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--yellow)}
+.btn svg{width:18px;height:18px}
+button.btn{border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.panel,.plus::before,.plus::after{transition:none}}
+
+/* ---------- fotografia ---------- */
+.sheet{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(70px,7.5vw,104px);gap:clamp(8px,1.2vw,16px)}
+.shot{position:relative;margin:0;padding:0;border:0;background:#ccc;cursor:zoom-in;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.shot:hover img{transform:scale(1.04)}
+.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(to top,rgba(16,18,22,.8),transparent);color:#fff;font-family:var(--sans);font-size:14px;text-align:left;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.shot:hover .cap,.shot:focus-visible .cap{opacity:1;transform:none}
+.s1{grid-column:1/8;grid-row:span 5}
+.s2{grid-column:8/13;grid-row:span 3}
+.s3{grid-column:8/13;grid-row:span 2}
+.s4{grid-column:1/5;grid-row:span 6}
+.s5{grid-column:5/13;grid-row:span 4}
+.s6{grid-column:5/9;grid-row:span 2}
+.s7{grid-column:9/13;grid-row:span 2}
+.s8{grid-column:1/13;grid-row:span 5}
+.s8 img{object-position:50% 40%}
+.credit{margin-top:22px;font-family:var(--sans);font-size:15px;color:var(--muted)}
+
+dialog.lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(16,18,22,.96);color:#fff}
+dialog.lb::backdrop{background:rgba(16,18,22,.9)}
+.lb-in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px var(--pad) 24px}
+.lb-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:15px}
+.lb-stage{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:12px;min-height:0}
+.lb-stage img{max-height:100%;max-width:100%;margin:auto;object-fit:contain}
+.lb-fig{margin:0;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.round{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.round:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.round svg{width:22px;height:22px}
+.lb-cap{margin:16px auto 0;max-width:60ch;text-align:center;font-size:18px}
+
+
+/* ---------- leitor ---------- */
+dialog.rd{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#2A2E35;color:#fff}
+dialog.rd::backdrop{background:rgba(16,18,22,.9)}
+.rd-in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.rd-top{display:flex;align-items:center;gap:16px;padding:12px var(--pad);background:var(--ink);border-bottom:1px solid #3A3F48}
+.rd-top h2{flex:1;margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(16px,1.6vw,20px);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-top span{font-family:var(--sans);font-size:14px;color:#B9BDC4;white-space:nowrap}
+.rd-pages{overflow-y:auto;padding:32px 16px 64px;overscroll-behavior:contain}
+.rd-pages img{width:100%;max-width:860px;height:auto;margin:0 auto 24px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+@media (max-width:600px){.rd-pages{padding:12px 8px 40px}.rd-pages img{margin-bottom:12px}.rd-top span{display:none}}
+
+/* ---------- contato ---------- */
+.contact{background:var(--ink);color:var(--paper)}
+.contact .head h2{color:var(--paper)}
+.contact .head p{color:#B9BDC4}
+.mail{display:inline-block;font-family:var(--sans);font-weight:700;font-stretch:75%;font-size:clamp(26px,4.6vw,64px);line-height:1.1;color:var(--paper);text-decoration:none;word-break:break-word;border-bottom:4px solid var(--yellow);padding-bottom:4px}
+.mail:hover{color:var(--yellow)}
+.contact .actions .btn{background:var(--yellow);color:var(--ink)}
+.contact .actions .btn:hover{background:var(--paper)}
+.contact .actions .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
+.contact .actions .btn.ghost:hover{background:var(--paper);color:var(--ink)}
+footer{padding:28px 0;font-family:var(--sans);font-size:14px;color:#9EA3AB;background:var(--ink);border-top:1px solid #343841}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .about{grid-template-columns:1fr}
+  .portrait{max-width:420px}
+  .head{grid-template-columns:1fr}
+  .toggle{grid-template-columns:minmax(0,1fr) 44px;gap:8px 16px}
+  .t-meta{grid-column:1;grid-row:2}
+  .plus{grid-column:2;grid-row:1/3}
+  .panel-in{grid-template-columns:1fr}
+  .sheet{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+  .sheet .shot{grid-column:auto;grid-row:auto;aspect-ratio:3/2}
+  .sheet .s4{grid-row:span 2;aspect-ratio:auto}
+  .sheet .s1,.sheet .s5,.sheet .s8{grid-column:1/3}
+  .shot .cap{opacity:1;transform:none;font-size:13px}
+  .lb-stage{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
+  .round{width:44px;height:44px}
+  .bar .who{display:none}
+}
+@media (max-width:520px){
+  .bar nav{gap:14px;font-size:14px}
+  .hero-sub{flex-direction:column;align-items:flex-start}
+  .hero h1{font-size:min(84px,22vw)}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="who" href="#topo">Mariana Marsicano</a>
+  <nav aria-label="Seções">
+    <a href="#sobre">Sobre</a>
+    <a href="#textos">Textos</a>
+    <a href="#fotografia">Fotografia</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="topo">
+  <section class="hero" id="hero" aria-label="Abertura">
+    <div class="layer blur" id="hBlur" role="img" aria-label="Foto de Mariana Marsicano nas ruas de São Paulo, desfocada"></div>
+    <div class="layer sharp" id="hSharp" aria-hidden="true"></div>
+    <div class="finder" id="finder" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="shade"></div>
+    <div class="hero-text">
+      <h1><span>Mariana</span><span>Marsicano</span></h1>
+      <div class="hero-sub">
+        <p>Estudante de Jornalismo. Assessoria de imprensa, reportagem e o que existe por trás das histórias.</p>
+        <div class="hero-ctrl">
+          <span class="hint" id="hint">Mova o cursor para focar</span>
+          <button class="swap" id="swap" type="button">Trocar foto</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sobre">
+    <div class="wrap about">
+      <figure class="portrait">
+        <img src="img/mariana.jpg" alt="Retrato de Mariana Marsicano, de cabelo cacheado, com a alça de uma câmera Nikon no pescoço, entre plantas." width="1080" height="1100">
+      </figure>
+      <div>
+        <p class="lede">Meu nome é Mariana Marsicano, sou estudante de Jornalismo e atuo na área de assessoria de imprensa e comunicação.</p>
+        <p>Gosto de observar o mundo, conhecer diferentes perspectivas e encontrar maneiras de transformar ideias em narrativas.</p>
+        <p>Sou movida por histórias e pela curiosidade de descobrir o que existe por trás delas.</p>
+        <ul class="areas" aria-label="Áreas de atuação">
+          <li>Assessoria de imprensa</li>
+          <li>Releases e textos institucionais</li>
+          <li>Reportagem</li>
+          <li>Fotografia de rua</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block texts" id="textos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Textos</h2>
+        <p>Reportagens, artigos e releases. Abra cada um para ver o resumo e ler o texto completo aqui mesmo.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar textos">
+        <button type="button" aria-pressed="true" data-f="all">Todos</button>
+        <button type="button" aria-pressed="false" data-f="reportagem">Reportagem e artigo</button>
+        <button type="button" aria-pressed="false" data-f="assessoria">Assessoria de imprensa</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+
+      <ul class="list" id="list">
+
+        <li class="item open" data-cat="reportagem">
+          <h3><button class="toggle" aria-expanded="true" aria-controls="p1" id="b1">
+            <span class="t-title">O País das Maravilhas da Segunda Mão</span>
+            <span class="t-meta"><strong>Reportagem</strong>Texto e fotos</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p1" role="region" aria-labelledby="b1"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">Moda circular em São Paulo, entre brechós, artesãs e a disputa com o fast fashion.</p>
+                <p>Uma reportagem que percorre o Peça Rara, em Higienópolis, a Dig For Fashion, na Rua Augusta, e a casa da artesã Leni, que transforma caixas de leite e sacos de cimento em bolsas. O texto cruza entrevistas com dados sobre resíduos têxteis e emissões das grandes plataformas de moda rápida.</p>
+                <div class="actions">
+                  <button class="btn" type="button" data-read="pais-das-maravilhas-da-segunda-mao" data-pages="9">Ler a reportagem</button><a class="btn ghost" href="textos/pais-das-maravilhas-da-segunda-mao.pdf" target="_blank" rel="noopener">Abrir o PDF</a>
+                </div>
+              </div>
+              <blockquote>“Uma forma de vestir o corpo sem despir o planeta.”<cite>Trecho da reportagem</cite></blockquote>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="item" data-cat="reportagem">
+          <h3><button class="toggle" aria-expanded="false" aria-controls="p2" id="b2">
+            <span class="t-title">Tarifa zero nos transportes públicos: como a medida movimenta a economia local?</span>
+            <span class="t-meta"><strong>Artigo</strong>Her Campus Cásper Líbero, 2025</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p2" role="region" aria-labelledby="b2"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">A gratuidade do ônibus como direito e como motor do comércio.</p>
+                <p>Partindo do ônibus gratuito aos domingos em São Paulo, o artigo discute a tarifa zero como direito financiado coletivamente e reúne experiências de Maricá, Belgrado e São Caetano do Sul, onde a medida aumentou o número de passageiros e aqueceu o comércio local.</p>
+                <div class="actions">
+                  <a class="btn" href="https://www.hercampus.com/school/casper-libero/tarifa-zero-nos-transportes-publicos-como-a-medida-movimenta-a-economia-local/" target="_blank" rel="noopener">Ler na Her Campus</a>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="item" data-cat="reportagem">
+          <h3><button class="toggle" aria-expanded="false" aria-controls="p3" id="b3">
+            <span class="t-title">Chilli Beans e Caito Maia</span>
+            <span class="t-meta"><strong>Matéria</strong>Agenzia</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p3" role="region" aria-labelledby="b3"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">Texto publicado na Agenzia sobre a Chilli Beans e seu fundador, Caito Maia.</p>
+                <div class="actions">
+                  <a class="btn" href="https://agenzia.inf.br/chilli-beans-caito-maia/" target="_blank" rel="noopener">Ler na Agenzia</a>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="item" data-cat="assessoria">
+          <h3><button class="toggle" aria-expanded="false" aria-controls="p4" id="b4">
+            <span class="t-title">O impacto do cárcere na maternidade</span>
+            <span class="t-meta"><strong>Release</strong>Podcast Onda, 2026</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p4" role="region" aria-labelledby="b4"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">Série do podcast Onda discute os efeitos da privação de liberdade sobre a maternidade a partir de histórias reais.</p>
+                <p>Release de lançamento da série “Maternidade e privação de liberdade”. Apresenta o primeiro episódio, com o relato de Sirlene de Lima Domingues, e contextualiza o tema com dados da SENAPPEN e pesquisas da Fiocruz.</p>
+                <div class="actions">
+                  <button class="btn" type="button" data-read="carcere-e-maternidade" data-pages="2">Ler o release</button><a class="btn ghost" href="textos/carcere-e-maternidade.pdf" target="_blank" rel="noopener">Abrir o PDF</a>
+                </div>
+              </div>
+              <blockquote>“No Brasil, falar sobre encarceramento feminino também significa falar sobre maternidade.”<cite>Abertura do release</cite></blockquote>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="item" data-cat="assessoria">
+          <h3><button class="toggle" aria-expanded="false" aria-controls="p5" id="b5">
+            <span class="t-title">Pexera supera R$ 2 milhões em faturamento e consolida modelo de produção baseado em curadoria aberta</span>
+            <span class="t-meta"><strong>Release institucional</strong>Pexera, 2026</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p5" role="region" aria-labelledby="b5"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">Fundada por Hanna Moura, produtora transita entre publicidade, música, conteúdo e entretenimento.</p>
+                <p>Release institucional que apresenta o modelo da produtora audiovisual, sem casting fixo de diretores, seus resultados financeiros e os prêmios no Berlin Fashion Film Festival e no CICLOPE Latino.</p>
+                <div class="actions">
+                  <button class="btn" type="button" data-read="pexera" data-pages="4">Ler o release</button><a class="btn ghost" href="textos/pexera.pdf" target="_blank" rel="noopener">Abrir o PDF</a>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="item" data-cat="assessoria">
+          <h3><button class="toggle" aria-expanded="false" aria-controls="p6" id="b6">
+            <span class="t-title">Guarujá além do verão: experiências para aproveitar o litoral o ano todo</span>
+            <span class="t-meta"><strong>Release</strong>Casa Grande Hotel Resort &amp; Spa</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p6" role="region" aria-labelledby="b6"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">Destinos como o Guarujá ganham outro ritmo fora da alta temporada.</p>
+                <p>Pauta de serviço que posiciona a baixa temporada como oportunidade de viagem mais tranquila, apresentando spa, gastronomia e programação para famílias e para o público 60+.</p>
+                <div class="actions">
+                  <button class="btn" type="button" data-read="guaruja-alem-do-verao" data-pages="2">Ler o release</button><a class="btn ghost" href="textos/guaruja-alem-do-verao.pdf" target="_blank" rel="noopener">Abrir o PDF</a>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="item" data-cat="assessoria">
+          <h3><button class="toggle" aria-expanded="false" aria-controls="p7" id="b7">
+            <span class="t-title">Wellness à beira-mar: como resorts transformam uma escapada de fim de semana em experiência de autocuidado</span>
+            <span class="t-meta"><strong>Release</strong>Casa Grande Hotel Resort &amp; Spa</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p7" role="region" aria-labelledby="b7"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">Spa, gastronomia, saúde e estética em um único complexo no Guarujá.</p>
+                <p>Release que conecta a oferta do resort ao crescimento da economia do bem-estar, com dados do Global Wellness Institute sobre o mercado brasileiro.</p>
+                <div class="actions">
+                  <button class="btn" type="button" data-read="wellness-a-beira-mar" data-pages="3">Ler o release</button><a class="btn ghost" href="textos/wellness-a-beira-mar.pdf" target="_blank" rel="noopener">Abrir o PDF</a>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="item" data-cat="assessoria">
+          <h3><button class="toggle" aria-expanded="false" aria-controls="p8" id="b8">
+            <span class="t-title">Programa Anos Dourados oferece hospedagem e experiências voltadas ao público 60+</span>
+            <span class="t-meta"><strong>Release</strong>Casa Grande Hotel Resort &amp; Spa</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p8" role="region" aria-labelledby="b8"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">Programação de bem-estar, lazer e convivência para hóspedes acima de 60 anos.</p>
+                <p>Release de produto que apresenta o pacote: yoga, alongamento na praia, torneios de carteado, oficinas de arte e culinária e noites temáticas.</p>
+                <div class="actions">
+                  <button class="btn" type="button" data-read="anos-dourados" data-pages="2">Ler o release</button><a class="btn ghost" href="textos/anos-dourados.pdf" target="_blank" rel="noopener">Abrir o PDF</a>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="item" data-cat="assessoria">
+          <h3><button class="toggle" aria-expanded="false" aria-controls="p9" id="b9">
+            <span class="t-title">Casa Grande Hotel amplia experiências gastronômicas com nova carta de coquetéis e degustação de cachaças</span>
+            <span class="t-meta"><strong>Release</strong>Casa Grande Hotel Resort &amp; Spa</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button></h3>
+          <div class="panel" id="p9" role="region" aria-labelledby="b9"><div>
+            <div class="panel-in">
+              <div>
+                <p class="deck">Coquetelaria autoral e uma degustação de cachaças com mini alambique ao vivo.</p>
+                <p>Release de lançamento da nova carta de drinks do resort e da experiência Viva Cachaça, conduzida pelo sommelier e mestre alambiqueiro Bruno Videira.</p>
+                <div class="actions">
+                  <button class="btn" type="button" data-read="coqueteis-casa-grande" data-pages="2">Ler o release</button><a class="btn ghost" href="textos/coqueteis-casa-grande.pdf" target="_blank" rel="noopener">Abrir o PDF</a>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="fotografia">
+    <div class="wrap">
+      <div class="head">
+        <h2>Fotografia</h2>
+        <p>Clique numa foto para ampliar.</p>
+      </div>
+      <div class="sheet" id="sheet">
+        <button class="shot s1" type="button" data-i="0"><img src="img/paulista-bike.jpg" alt="" loading="lazy"></button>
+        <button class="shot s2" type="button" data-i="1"><img src="img/bike-close.jpg" alt="" loading="lazy"></button>
+        <button class="shot s3" type="button" data-i="2"><img src="img/prefeitura.jpg" alt="" loading="lazy"></button>
+        <button class="shot s4" type="button" data-i="3"><img src="img/carrinho.jpg" alt="" loading="lazy"></button>
+        <button class="shot s5" type="button" data-i="4"><img src="img/frutas.jpg" alt="" loading="lazy"></button>
+        <button class="shot s6" type="button" data-i="5"><img src="img/predios-azul.jpg" alt="" loading="lazy"></button>
+        <button class="shot s7" type="button" data-i="6"><img src="img/predios-branco.jpg" alt="" loading="lazy"></button>
+        <button class="shot s8" type="button" data-i="7"><img src="img/escadaria.jpg" alt="" loading="lazy"></button>
+      </div>
+      <p class="credit">Todas as fotos por Mariana Marsicano.</p>
+    </div>
+  </section>
+
+  <section class="block contact" id="contato">
+    <div class="wrap">
+      <div class="head">
+        <h2>Contato</h2>
+        <p>Para pautas, parcerias ou oportunidades em comunicação.</p>
+      </div>
+      <a class="mail" href="mailto:mariana.marsicano@viracomunicacao.com.br">mariana.marsicano@viracomunicacao.com.br</a>
+      <div class="actions" style="margin-top:36px">
+        <a class="btn" href="#textos">Ler os textos</a>
+        <a class="btn ghost" href="#fotografia">Ver as fotos</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Mariana Marsicano, Jornalismo e comunicação. Textos e fotos da autora.</div></footer>
+
+
+<dialog class="rd" id="rd" aria-labelledby="rdTitle">
+  <div class="rd-in">
+    <div class="rd-top">
+      <h2 id="rdTitle"></h2>
+      <span id="rdPage"></span>
+      <button class="round" type="button" id="rdClose" aria-label="Fechar o texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="rd-pages" id="rdPages" tabindex="0" aria-label="Páginas do texto"></div>
+  </div>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <div class="lb-in">
+    <div class="lb-top">
+      <span id="lbCount"></span>
+      <button class="round" type="button" id="lbClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="lb-stage">
+      <button class="round" type="button" id="lbPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <figure class="lb-fig"><img id="lbImg" src="" alt=""></figure>
+      <button class="round" type="button" id="lbNext" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  /* ---- fotos ---- */
+  var photos=[
+    {src:"img/paulista-bike.jpg",cap:"Bicicleta de entregador presa a um poste, com o trânsito passando atrás."},
+    {src:"img/bike-close.jpg",cap:"A mesma bicicleta, mais de perto. A mochila de entregas espera no chão."},
+    {src:"img/prefeitura.jpg",cap:"Agente da Prefeitura de São Paulo entre os veículos de uma operação de rua."},
+    {src:"img/carrinho.jpg",cap:"Vendedor empurra o carrinho de frutas pela calçada."},
+    {src:"img/frutas.jpg",cap:"Jabuticabas, tamarindos e frutas da estação arrumadas no carrinho."},
+    {src:"img/predios-azul.jpg",cap:"Um heliponto no alto de um prédio de vidro, contra o céu azul."},
+    {src:"img/predios-branco.jpg",cap:"O mesmo prédio sob o céu branco, em outra luz."},
+    {src:"img/escadaria.jpg",cap:"Colegas reunidos numa escadaria. Uma delas fotografa de volta."}
+  ];
+  document.querySelectorAll('.shot').forEach(function(b){
+    var p=photos[+b.dataset.i];
+    b.querySelector('img').alt=p.cap;
+    b.setAttribute('aria-label','Ampliar foto '+(+b.dataset.i+1));
+    b.addEventListener('click',function(){openLb(+b.dataset.i,b)});
+  });
+
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount'),cur=0,opener=null;
+  function show(i){cur=(i+photos.length)%photos.length;lbImg.src=photos[cur].src;lbImg.alt=photos[cur].cap;lbCount.textContent=(cur+1)+' de '+photos.length}
+  function openLb(i,el){opener=el;show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
+  function closeLb(){lb.close?lb.close():lb.removeAttribute('open')}
+  lb.addEventListener('close',function(){if(opener)opener.focus()});
+  document.getElementById('lbClose').onclick=closeLb;
+  document.getElementById('lbPrev').onclick=function(){show(cur-1)};
+  document.getElementById('lbNext').onclick=function(){show(cur+1)};
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-fig'))closeLb()});
+  var tx=null;
+  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));tx=null});
+
+
+  /* ---- leitor de textos ---- */
+  var rd=document.getElementById('rd'),rdPages=document.getElementById('rdPages'),rdTitle=document.getElementById('rdTitle'),rdPage=document.getElementById('rdPage'),rdOpener=null,rdTotal=0;
+  document.querySelectorAll('[data-read]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var slug=b.dataset.read,n=+b.dataset.pages,title=b.closest('.item').querySelector('.t-title').textContent;
+      rdOpener=b;rdTotal=n;rdTitle.textContent=title;rdPages.innerHTML='';
+      for(var i=1;i<=n;i++){var im=document.createElement('img');im.src='pages/'+slug+'-'+i+'.jpg';im.alt='Página '+i+' de '+n+' de '+title;im.width=1100;im.height=1556;im.loading=i<3?'eager':'lazy';rdPages.appendChild(im)}
+      rdPage.textContent='Página 1 de '+n;rdPages.scrollTop=0;
+      rd.showModal?rd.showModal():rd.setAttribute('open','');rdPages.focus();
+    });
+  });
+  rdPages.addEventListener('scroll',function(){
+    var imgs=rdPages.querySelectorAll('img'),mid=rdPages.scrollTop+rdPages.clientHeight/3,k=1;
+    imgs.forEach(function(im,i){if(im.offsetTop<=mid)k=i+1});
+    rdPage.textContent='Página '+k+' de '+rdTotal;
+  },{passive:true});
+  document.getElementById('rdClose').onclick=function(){rd.close?rd.close():rd.removeAttribute('open')};
+  rd.addEventListener('close',function(){if(rdOpener)rdOpener.focus()});
+
+  /* ---- textos: acordeão + filtro ---- */
+  var items=[].slice.call(document.querySelectorAll('.item'));
+  items.forEach(function(it){
+    var t=it.querySelector('.toggle');
+    t.addEventListener('click',function(){
+      var open=t.getAttribute('aria-expanded')==='true';
+      t.setAttribute('aria-expanded',String(!open));
+      it.classList.toggle('open',!open);
+    });
+  });
+  var countEl=document.getElementById('count');
+  function updateCount(){var n=items.filter(function(i){return !i.hidden}).length;countEl.textContent=n+(n===1?' texto':' textos')}
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var f=b.dataset.f;
+      items.forEach(function(i){i.hidden=!(f==='all'||i.dataset.cat===f)});
+      updateCount();
+    });
+  });
+  updateCount();
+
+  /* ---- hero: visor de foco ---- */
+  var hero=document.getElementById('hero'),blur=document.getElementById('hBlur'),sharp=document.getElementById('hSharp'),finder=document.getElementById('finder'),hint=document.getElementById('hint');
+  var scenes=[
+    {src:"img/paulista-bike.jpg",pos:"50% 60%",fx:.6,fy:.62,alt:"Bicicleta de entregador numa avenida de São Paulo"},
+    {src:"img/prefeitura.jpg",pos:"50% 40%",fx:.48,fy:.42,alt:"Agente da Prefeitura de São Paulo na rua"},
+    {src:"img/escadaria.jpg",pos:"60% 50%",fx:.58,fy:.4,alt:"Colegas reunidos numa escadaria"},
+    {src:"img/predios-azul.jpg",pos:"50% 50%",fx:.42,fy:.32,alt:"Prédios de vidro contra o céu azul"}
+  ];
+  var si=0,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse=window.matchMedia('(pointer: coarse)').matches;
+  if(coarse)hint.textContent='Toque na foto para focar';
+  function size(){var w=hero.clientWidth;var fw=Math.round(Math.max(180,Math.min(360,w*.26)));hero.style.setProperty('--fw',fw+'px');hero.style.setProperty('--fh',Math.round(fw*.66)+'px');return [fw,Math.round(fw*.66)]}
+  function focusAt(x,y){
+    var s=size(),W=hero.clientWidth,H=hero.clientHeight;
+    x=Math.max(s[0]/2,Math.min(W-s[0]/2,x));y=Math.max(s[1]/2,Math.min(H-s[1]/2,y));
+    finder.style.left=x+'px';finder.style.top=y+'px';
+    var t=y-s[1]/2,l=x-s[0]/2,r=W-(x+s[0]/2),b=H-(y+s[1]/2);
+    sharp.style.clipPath='inset('+t+'px '+r+'px '+b+'px '+l+'px)';
+  }
+  function setScene(i){
+    si=i;var sc=scenes[i];
+    [blur,sharp].forEach(function(el){el.style.backgroundImage='url('+sc.src+')';el.style.backgroundPosition=sc.pos});
+    blur.setAttribute('aria-label',sc.alt+' (foto de Mariana Marsicano)');
+    focusAt(hero.clientWidth*sc.fx,hero.clientHeight*sc.fy);
+  }
+  hero.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){var r=hero.getBoundingClientRect();focusAt(e.clientX-r.left,e.clientY-r.top)}});
+  hero.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;var r=hero.getBoundingClientRect();focusAt(e.clientX-r.left,e.clientY-r.top)});
+  document.getElementById('swap').addEventListener('click',function(){setScene((si+1)%scenes.length)});
+  window.addEventListener('resize',function(){var sc=scenes[si];focusAt(hero.clientWidth*sc.fx,hero.clientHeight*sc.fy)});
+  if(reduce){sharp.style.transition='none';finder.style.transition='none'}
+  setScene(0);
+
+  /* ---- barra ---- */
+  var bar=document.getElementById('bar');
+  function onScroll(){bar.classList.toggle('solid',window.scrollY>hero.clientHeight-80)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
